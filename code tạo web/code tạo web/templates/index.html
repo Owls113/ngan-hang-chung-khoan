@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Dự đoán giá cổ phiếu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Dự đoán giá cổ phiếu ngân hàng</h1>
+
+<div class="form-box">
+<form action="/predict" method="POST">
+
+    <label>Mã cổ phiếu</label>
+    <input name="stock" required>
+
+    <label>Từ ngày</label>
+    <input type="date" name="start_date" required>
+
+    <label>Đến ngày</label>
+    <input type="date" name="end_date" required>
+
+    <button type="submit">Phân tích</button>
+
+</form>
+</div>
+
+   <div class="result-box">
+
+    {% if percent_change is defined %}
+        <p>
+            Từ ngày {{ start_date }}  ==>  {{ end_date }}
+        </p>
+
+        {% if percent_change > 0 %}
+            <p class="up">▲ +{{ percent_change }}%</p>
+        {% elif percent_change < 0 %}
+            <p class="down">▼ -{{ percent_change | abs }}%</p>
+        {% else %}
+            <p>Không thay đổi</p>
+        {% endif %}
+
+    {% elif error %}
+        <p style="color:red;">{{ error }}</p>
+
+    {% else %}
+        Kết quả sẽ hiển thị ở đây
+    {% endif %}
+
+</div>
+</div>
+</div>
+
+<!-- ✅ TEST CSV -->
+<h3>Dữ liệu test từ CSV</h3>
+
+<div class="footer">
+    Nhóm 3 – Dự án Dự đoán Giá Cổ Phiếu
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
